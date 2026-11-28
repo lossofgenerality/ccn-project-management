@@ -21,7 +21,7 @@ CloudPut["<64 hexadecimal characters, e.g. from newPassKey[]>", "CCNPM/passkey",
 
 The pass key is needed only for `admin.stats`. The kernel needs no AI key and no other secret.
 
-2.2. **The release.** Open `kernel/ff_ccnpmkernel.nb` fresh, evaluate its one cell, quit the kernel. Nothing writes to the cloud until then.
+2.2. **The release.** Open `ff_ccnpmkernel.nb` fresh (the copy in `noor/ccn-project-management/`, or `kernel/` here), evaluate cell (\*1\*), its only cell, then quit the kernel. Nothing writes to the cloud until then.
 
 2.3. **Check:**
 
