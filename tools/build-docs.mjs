@@ -1,0 +1,122 @@
+// CCN Project Management · writes docs/API.md from js/api-spec.js, so that every call is documented.
+// © Computational Classnotes · CC BY-NC-SA 4.0
+//   node tools/build-docs.mjs
+import fs from 'node:fs';
+import { PROTOCOL, ERRORS, ROLES, ENTITIES, OPS, GROUPS } from '../js/api-spec.js';
+import { VERSION, KERNEL_VERSION, UPDATED } from '../js/config.js';
+
+const L = [];
+const p = (s = '') => L.push(s);
+const esc = (s) => String(s).replace(/\|/g, '\\|');
+p('# CCN Project Management · API reference');
+p();
+p(`*${VERSION} · kernel ${KERNEL_VERSION} · updated ${UPDATED}. Generated from \`js/api-spec.js\` by \`tools/build-docs.mjs\`; do not edit by hand.*`);
+p();
+p('By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)  ');
+p('AI System Programming Laboratory');
+p();
+p('## 1. The protocol');
+p();
+p(`1.1. Every internal operation of the app is one call to **CCNPMKernel**, an \`APIFunction\` in the Wolfram Cloud: \`${PROTOCOL.method} ${PROTOCOL.url}\`, with the body \`${PROTOCOL.contentType}\`. The page sends nothing anywhere else.`);
+p();
+p('1.2. The form fields:');
+p();
+p('| Field | Type | Required | Meaning |');
+p('|---|---|---|---|');
+for (const [a, b, c, d] of PROTOCOL.fields) p(`| \`${a}\` | ${b} | ${c} | ${esc(d)} |`);
+p();
+p('1.3. Every answer is JSON, with the HTTP status 200. A success:');
+p();
+p('```json');
+p(PROTOCOL.envelopeOk);
+p('```');
+p();
+p('A refusal:');
+p();
+p('```json');
+p(PROTOCOL.envelopeErr);
+p('```');
+p();
+p('1.4. `rev` is the workspace\'s revision after the call. A client that held revision *n* and receives *n* + 1 knows that its own change was the only one; otherwise it calls `workspace.sync`.');
+p();
+p('1.5. Times. An *instant* is ISO 8601 (`2026-12-07T09:00:00Z`). A *local* time is a wall-clock time in a named zone, `YYYY-MM-DDTHH:MM`, or a date `YYYY-MM-DD`. Events keep local times and their zone, so that repeating events keep their hour across changes of summer time.');
+p();
+p('1.6. Trying it from a terminal:');
+p();
+p('```sh');
+p(`curl -s -X POST ${PROTOCOL.url} -d op=system.ping`);
+p(`curl -s -X POST ${PROTOCOL.url} -d op=auth.login --data-urlencode 'payload={"email":"ada@example.org","password":"…"}'`);
+p(`curl -s -X POST ${PROTOCOL.url} -d op=workspace.list -d token=$TOKEN`);
+p('```');
+p();
+p('## 2. Errors');
+p();
+p('| Code | Meaning |');
+p('|---|---|');
+for (const [c, m] of ERRORS) p(`| \`${c}\` | ${esc(m)} |`);
+p();
+p('## 3. Roles in a workspace');
+p();
+p('| Role | Rank | May |');
+p('|---|---|---|');
+for (const [r, n, m] of ROLES) p(`| \`${r}\` | ${n} | ${esc(m)} |`);
+p();
+p('3.1. Each operation below states the least role it needs ("Role"). Others\' private calendars, and their events, are invisible to every operation except `freebusy.query`, which shows only busy intervals.');
+p();
+p('## 4. Entities');
+p();
+p('4.1. Every project, task, label, calendar, event and comment also carries `id`, `by` (its creator), `created` and `updated` (ISO 8601 UTC), set by the kernel, and `cid` when the client sent one.');
+p();
+let en = 1;
+for (const [name, e] of Object.entries(ENTITIES)) {
+  en++;
+  p(`### 4.${en}. ${name}`);
+  p();
+  p(e.about);
+  p();
+  p('| Field | Type | Set by | Notes |');
+  p('|---|---|---|---|');
+  for (const [a, b, c, d] of e.fields) p(`| \`${a}\` | ${b} | ${c} | ${esc(d)} |`);
+  p();
+}
+p('## 5. Operations');
+p();
+p(`5.0. ${OPS.length} operations, in ${GROUPS.length} groups. "Auth" is \`none\` (no token), \`user\` (a session token) or \`admin\` (the pass key).`);
+p();
+let gi = 0;
+for (const [g, title] of GROUPS) {
+  const ops = OPS.filter((o) => o.group === g);
+  if (!ops.length) continue;
+  gi++;
+  p(`### 5.${gi}. ${title}`);
+  p();
+  let oi = 0;
+  for (const o of ops) {
+    oi++;
+    p(`#### 5.${gi}.${oi}. \`${o.op}\``);
+    p();
+    p(o.summary);
+    p();
+    p(`Auth: \`${o.auth}\`${o.role ? ` · Role: \`${o.role}\` or above` : ''}`);
+    p();
+    if (o.params.length) {
+      p('| Parameter | Type | Required | Meaning |');
+      p('|---|---|---|---|');
+      for (const q of o.params) p(`| \`${q.name}\` | ${q.type} | ${q.req ? 'yes' : 'no'} | ${esc(q.desc)} |`);
+    } else p('No parameters.');
+    p();
+    p(`Returns \`data\`: \`${o.returns}\``);
+    p();
+    const errs = ['BAD_REQUEST', ...(o.auth === 'user' ? ['UNAUTHENTICATED'] : []), ...(o.role ? ['FORBIDDEN', 'NOT_FOUND'] : []), ...(o.auth === 'admin' ? ['FORBIDDEN'] : [])];
+    p(`Errors: ${[...new Set(errs)].map((x) => `\`${x}\``).join(', ')}${o.errors ? '; ' + o.errors.join('; ') : ''}.`);
+    p();
+    p('```sh');
+    p(`curl -s -X POST ${PROTOCOL.url} -d op=${o.op}${o.auth === 'user' ? ' -d token=$TOKEN' : ''}${o.auth === 'admin' ? ' -d passkey=$PASSKEY' : ''}${Object.keys(o.example || {}).length ? ` --data-urlencode 'payload=${JSON.stringify(o.example)}'` : ''}`);
+    p('```');
+    p();
+  }
+}
+p('---');
+p('© Computational Classnotes · CC BY-NC-SA 4.0');
+fs.writeFileSync(new URL('../docs/API.md', import.meta.url), L.join('\n') + '\n');
+console.log(`docs/API.md: ${OPS.length} operations`);

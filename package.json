@@ -1,0 +1,17 @@
+{
+  "name": "ccn-project-management",
+  "version": "1.0.0-alpha.1",
+  "description": "CCN Project Management (CCN PM 1.0a1): projects, tasks and calendars for individuals and teams; every operation runs in the Wolfram Cloud.",
+  "private": true,
+  "type": "module",
+  "license": "CC-BY-NC-SA-4.0",
+  "scripts": {
+    "test": "node tests/unit.mjs && node tests/conformance.mjs && node tests/screenshots.mjs --no-shots",
+    "screenshots": "node tests/screenshots.mjs",
+    "docs": "node tools/build-docs.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
