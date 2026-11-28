@@ -20,7 +20,7 @@
 
 2.2. `npm run screenshots` does the same and writes `docs/screenshots/`, with the clock fixed at Wednesday 9 December 2026, 10:30 in Dublin.
 
-## 3. End to end, against the live kernel (28 November 2026, 17:58–18:03 UTC)
+## 3. End to end, against the live kernel (28 November 2026, 17:56–18:00 UTC)
 
 3.1. On https://lossofgenerality.github.io/ccn-project-management/ (build 2026.11.28-1652), in the browser pane of the Claude desktop app, against CCNPMKernel 1.0a1 deployed by the owner. Test account `noor@compclassnotes.com`, "Noor Hoshino (test)"; the owner typed the password.
 
