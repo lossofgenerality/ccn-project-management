@@ -1,6 +1,8 @@
 # CCN Project Management · user guide
 
-*CCN PM 1.0a1 · updated 28 November 2026 · for browsers on computers; for phones and tablets see also `mobile.md`.*
+*CCN PM 1.0a1 · updated 28 November 2026*
+
+> **First, how the app reaches you:** it is one installable web app for every device, computers, iPhones, iPads and Android, with no app-store builds. How to install it, and how it is used on a phone: **`mobile.md`**.
 
 By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)  
 AI System Programming Laboratory

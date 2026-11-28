@@ -1,15 +1,17 @@
-# CCN Project Management · phones and tablets
+# CCN Project Management · on every device
 
 *CCN PM 1.0a1 · updated 28 November 2026*
 
 By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)  
 AI System Programming Laboratory
 
-## 1. The decision: one installable web app, no store builds in 1.0a1
+## 1. The decision: one installable web app, no store builds
+
+*The owner's decision, 28 November 2026, 16:50 ("100% with Noor Hoshino"). It now stands for every CCN app: GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`. This document is its model.*
 
 1.1. The app is a progressive web app: the same page installs on iPhones, iPads, Android phones and tablets, Windows, macOS, Linux and ChromeOS, with its own icon, its own window, offline use, and system notifications for reminders.
 
-1.2. Separate store builds (an Android package for Google Play, an iOS build for the App Store) are not made for 1.0a1, for four reasons:
+1.2. Separate store builds (an Android package for Google Play, an iOS build for the App Store) are not made, for four reasons:
 
 1.2.1. every operation already runs in the Wolfram Cloud, so a native build would add no capability: it would wrap the same page;
 
