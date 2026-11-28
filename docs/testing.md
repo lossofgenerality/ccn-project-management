@@ -20,11 +20,21 @@
 
 2.2. `npm run screenshots` does the same and writes `docs/screenshots/`, with the clock fixed at Wednesday 9 December 2026, 10:30 in Dublin.
 
-## 3. Not yet tested
+## 3. End to end, against the live kernel (28 November 2026, 17:58–18:03 UTC)
 
-3.1. The page against the deployed kernel in the Wolfram Cloud: it waits for the owner's deployment (`admin-guide.md`, section 2). The kernel's logic is tested; its cloud storage calls (`CloudGet`, `CloudPut`, `CloudObjects`) and the cross-origin answer to the page are not, until then.
+3.1. On https://lossofgenerality.github.io/ccn-project-management/ (build 2026.11.28-1652), in the browser pane of the Claude desktop app, against CCNPMKernel 1.0a1 deployed by the owner. Test account `noor@compclassnotes.com`, "Noor Hoshino (test)"; the owner typed the password.
 
-3.2. Safari and Firefox engines, and real phones: the screenshots of iPhones and Android phones are Chromium with those screen sizes and touch, not the devices themselves.
+3.2. Through the page: account created; workspace "E2E test" created; a task added by quick add, then moved to *In progress* in its editor; a weekly event (Mondays 10:00–10:45, Dublin) made in the event editor and drawn in the week view. Every change left the queue and came back with the kernel's ids; no refusal, no error.
+
+3.3. Directly, with the page's session: `event.occurrences` (five Mondays, at 10:00 UTC in winter), `event.editOccurrence` (14 December moved to 11:00; the series gained the exclusion; the week view draws it at 11:00), `freebusy.query`, `comment.add`, `search.query`, `ics.export` (RRULE, EXDATE and RECURRENCE-ID present), `activity.list`, `workspace.sync`, and a refused change (`BAD_REQUEST` for an unknown status). Each call took 0.4 to 0.75 seconds.
+
+3.4. Objects written to `ccn2` by this test: `CCNPM/users/u_jv72st6syxwq`, `CCNPM/emails/6fa0ef0a…39de`, one `CCNPM/sessions/…`, `CCNPM/ws/w_afqw3qfnb4qz` (Personal) and `CCNPM/ws/w_s4hdvg3hykk3` (E2E test). Nothing deleted.
+
+3.5. Found and corrected: a keyboard shortcut sent to the document itself (not to an element) was ignored; real key presses were not affected.
+
+## 4. Not yet tested
+
+4.1. Safari and Firefox engines, and real phones: the screenshots of iPhones and Android phones are Chromium with those screen sizes and touch, not the devices themselves.
 
 ---
 © Computational Classnotes · CC BY-NC-SA 4.0

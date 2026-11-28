@@ -4,8 +4,8 @@
 // APP_BUILD is the UTC time of the commit, YYYY.MM.DD-HHMM, stamped by tools/stamp_build.py before each commit.
 
 export const VERSION = 'CCN PM 1.0a1';
-export const APP_BUILD = '2026.11.28-1652';
-export const UPDATED = '28 November 2026, 16:52 UTC';
+export const APP_BUILD = '2026.11.28-1759';
+export const UPDATED = '28 November 2026, 17:59 UTC';
 export const KERNEL_VERSION = 'CCNPMKernel 1.0a1';
 export const DEFAULT_KERNEL = 'https://www.wolframcloud.com/obj/ccn2/CCNPMKernel';
 export const REPO = 'https://github.com/lossofgenerality/ccn-project-management';

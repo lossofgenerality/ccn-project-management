@@ -213,7 +213,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 
 // keyboard shortcuts: n new task, e new event, t today, / search, 1–4 calendar views
 document.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('.layer-back')) return;
+  if ((e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('.layer-back')) return;
   if (!S.get().ws) return;
   const r = route();
   if (e.key === 'n' && S.can('member')) { e.preventDefault(); openTaskEditor(null); }

@@ -2,7 +2,7 @@
 // © Computational Classnotes · CC BY-NC-SA 4.0
 // Only the app's own files are cached. Calls to the kernel in the Wolfram Cloud are never cached or replayed here;
 // the page keeps its own queue of changes (js/store.js).
-const BUILD = '2026.11.28-1652';
+const BUILD = '2026.11.28-1759';
 const CACHE = 'ccnpm-' + BUILD;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
